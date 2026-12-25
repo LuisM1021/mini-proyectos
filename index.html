@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini proyectos</title>
+<meta name="description" content="Mini proyectos hechos para un momento puntual: juegos, ruletas e imprimibles.">
+<link rel="icon" href="busqueda-tesoro/personajes/personaje-esfera.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#123a24;--deep:#0c2a1a;--ink:#fff7ea;--muted:#cfe3d4;--red:#d62839;--gold:#f2b134;--green:#2a7f4f;--line:#3d2622;--panel:#184a2f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;font-family:Fredoka,system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 600px at 50% -10%,#1d5a37 0%,var(--bg) 45%,var(--deep) 100%) fixed;
+  padding:32px 18px 48px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.4px);
+  background-size:90px 90px,140px 140px;background-position:0 0,45px 70px}
+.wrap{max-width:980px;margin:0 auto;position:relative}
+header{text-align:center;margin-bottom:28px}
+header .row{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+header .row img{width:52px;height:52px;filter:drop-shadow(0 3px 0 #0005)}
+h1{font-family:'Mountains of Christmas',Fredoka,serif;font-size:clamp(40px,8vw,68px);margin:0;color:var(--gold);text-shadow:0 3px 0 #0006;line-height:1.05}
+header p{color:var(--muted);font-size:18px;margin:10px auto 0;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:20px 20px 18px;
+  box-shadow:0 6px 0 #0006;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff7ea 14px 28px)}
+.head{display:flex;align-items:center;gap:14px;margin-top:6px}
+.head img{width:72px;height:72px;flex:none;filter:drop-shadow(0 3px 0 #0005)}
+.card h2{margin:0;font-size:24px;font-weight:700;color:var(--ink)}
+.card .date{color:var(--gold);font-size:14px;font-weight:600}
+.card p{margin:0;color:var(--muted);line-height:1.45}
+.group{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:600;
+  background:var(--green);border:2px solid var(--line);border-radius:999px;padding:7px 14px;box-shadow:0 3px 0 #0006;transition:transform .1s}
+.links a.pdf{background:#7a1d27}
+.links a:hover,.links a:focus-visible{transform:translateY(-2px);outline:none;box-shadow:0 5px 0 #0006}
+.links a:active{transform:translateY(1px);box-shadow:0 1px 0 #0006}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:34px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="row" aria-hidden="true">
+      <img src="busqueda-tesoro/personajes/personaje-galleta.svg" alt="">
+      <img src="busqueda-tesoro/personajes/personaje-esfera.svg" alt="">
+      <img src="busqueda-tesoro/personajes/personaje-baston.svg" alt="">
+    </div>
+    <h1>Mini proyectos</h1>
+    <p>Cosas pequeñas hechas para un momento: juegos, ruletas e imprimibles.</p>
+  </header>
+
+  <main class="grid">
+    <!-- Para agregar un proyecto nuevo: copia una tarjeta <article class="card"> y cambia sus datos. -->
+
+    <article class="card">
+      <div class="head">
+        <img src="busqueda-tesoro/personajes/personaje-santa.svg" alt="">
+        <div>
+          <h2>Búsqueda del tesoro navideña</h2>
+          <div class="date">Navidad 2026</div>
+        </div>
+      </div>
+      <p>Juego en familia: los equipos buscan personajes escondidos por la casa, siguen pistas, giran la ruleta y al final se cuentan los puntos.</p>
+      <div class="group">Para proyectar</div>
+      <nav class="links">
+        <a href="busqueda-tesoro/paginas/ruleta.html">Ruleta</a>
+        <a href="busqueda-tesoro/paginas/cronometro.html">Cronómetro</a>
+        <a href="busqueda-tesoro/paginas/conteo-final.html">Conteo final</a>
+        <a href="busqueda-tesoro/paginas/personajes.html">Personajes</a>
+        <a href="busqueda-tesoro/paginas/diseno-tarjetas-de-pistas.html">Diseño de pistas</a>
+      </nav>
+      <div class="group">Para imprimir</div>
+      <nav class="links">
+        <a class="pdf" href="busqueda-tesoro/imprimibles/hojas-para-recortar.pdf">Hojas para recortar</a>
+        <a class="pdf" href="busqueda-tesoro/imprimibles/tarjetas-de-pistas.pdf">Tarjetas de pistas</a>
+        <a class="pdf" href="busqueda-tesoro/imprimibles/propuesta-tarjetas-de-pistas.pdf">Propuesta de pistas</a>
+      </nav>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <img src="busqueda-tesoro/personajes/personaje-duende.svg" alt="">
+        <div>
+          <h2>Ruleta del intercambio</h2>
+          <div class="date">Navidad 2026</div>
+        </div>
+      </div>
+      <p>Ruleta en pantalla para el intercambio de regalos. Se escriben los nombres y se gira para ver a quién le toca.</p>
+      <div class="group">Para proyectar</div>
+      <nav class="links">
+        <a href="intercambio/ruleta-intercambio.html">Abrir la ruleta</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer>Mini proyectos · 2026</footer>
+</div>
+</body>
+</html>

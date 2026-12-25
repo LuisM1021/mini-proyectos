@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cronómetro navideño</title>
+<meta name="claude:search" content="Cronómetro de cuenta regresiva navideño para proyectar en una TV durante un juego familiar, como una búsqueda del tesoro. Se elige la duración, se inicia, pausa o reinicia, y se pueden dar minutos extra en cualquier momento, también después de llegar a cero. Números enormes, anillo de progreso, aviso de color cuando queda poco y alarma con sonido al terminar. Estilo festivo en rojo, verde y dorado con personajes de caricatura, con pantalla completa y modo solo reloj.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#123a24;--deep:#0c2a1a;--ink:#fff7ea;--muted:#cfe3d4;--red:#d62839;--gold:#f2b134;--green:#2a7f4f;--line:#3d2622;--warn:#f2b134;--alert:#ff4d5e;--c:var(--gold)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Fredoka,'Baloo 2',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;
+ background-image:radial-gradient(#ffffff40 1.5px,transparent 1.8px),radial-gradient(#ffffff22 1px,transparent 1.3px);background-size:52px 52px,26px 26px;background-position:0 0,13px 19px;transition:background-color .6s}
+body.warn{--c:var(--warn)}
+body.alert{--c:var(--alert);background-color:#3a1218}
+body.done{--c:var(--alert);background-color:#4a1219}
+button,input{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--red) 0 16px,#fff 16px 32px);flex:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;max-width:1500px;margin:0 auto;padding:12px 20px 0}
+h1{font:700 clamp(32px,4.4vw,60px)/1 'Mountains of Christmas',Fredoka,serif;margin:0;color:var(--gold);text-shadow:0 3px 0 #0006}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #ffffff55;background:#0003;color:var(--ink);font-size:15px;font-weight:500}
+.tbtn:hover{background:#ffffff1a}
+.tbtn[aria-pressed=false]{opacity:.7;text-decoration:line-through}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.6vh,20px);width:100%;max-width:1500px;margin:0 auto;padding:6px 16px 20px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%;gap:clamp(4px,2vw,30px)}
+.side{display:flex;flex-direction:column;align-items:center;gap:6px}
+.side svg{width:clamp(60px,11vw,190px);height:auto;filter:drop-shadow(0 8px 10px #0006)}
+.side.l svg:nth-child(2),.side.r svg:nth-child(2){width:clamp(44px,7vw,120px)}
+body.run .side svg{animation:bob 2.4s ease-in-out infinite}
+body.run .side svg:nth-child(2){animation-delay:-1.2s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.clock{position:relative;width:min(70vw,calc(100vh - 300px));min-width:250px;max-width:900px;aspect-ratio:1;display:grid;place-items:center}
+body.only .clock{width:min(78vw,calc(100vh - 120px))}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:#ffffff1c}
+.ring .fg{stroke:var(--c);stroke-linecap:round;transition:stroke .6s}
+.ring .dots circle{fill:#fff3c4;stroke:none}
+.face{position:relative;display:flex;flex-direction:column;align-items:center;gap:.2em;text-align:center}
+.state{font-weight:600;font-size:clamp(16px,2.6vmin,34px);color:var(--muted);min-height:1.3em}
+.digits{font-weight:700;font-size:clamp(64px,15vmin,220px);line-height:1;color:var(--ink);text-shadow:0 5px 0 #0007;white-space:nowrap;display:flex}
+body.only .digits{font-size:clamp(70px,19vmin,300px)}
+.digits span{display:inline-block;width:.6em;text-align:center}
+.digits span.col{width:.32em}
+body.warn .digits,body.alert .digits,body.done .digits{color:var(--c)}
+body.alert .digits{animation:pulse 1s ease-in-out infinite}
+body.done .digits{animation:pulse .6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.sub{font-size:clamp(14px,2.1vmin,26px);color:var(--muted);min-height:1.3em}
+.sub b{color:var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.big{min-height:60px;min-width:170px;padding:10px 28px;border-radius:999px;border:3px solid var(--line);background:var(--red);color:#fff;font-weight:700;font-size:clamp(20px,1.9vw,27px);box-shadow:0 5px 0 #7d1220;transition:transform .1s}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #7d1220}
+.big.alt{background:var(--green);box-shadow:0 5px 0 #144a2c}
+.big.alt:active{box-shadow:0 2px 0 #144a2c}
+.big.ghost{background:#0003;border-color:#ffffff66;box-shadow:none;min-width:auto}
+.add{min-height:56px;padding:8px 20px;border-radius:16px;border:3px solid var(--gold);background:#f2b13422;color:var(--ink);font-weight:700;font-size:clamp(18px,1.7vw,24px)}
+.add:hover{background:#f2b13444}
+.add.minus{border-color:#ffffff55;background:#0003;font-weight:500}
+.free{display:flex;gap:6px;align-items:center;background:#0003;border:2px solid #ffffff44;border-radius:16px;padding:4px 4px 4px 12px}
+.free input{width:4.2em;min-height:46px;border:0;border-radius:10px;background:#ffffff14;color:var(--ink);font-size:20px;font-weight:600;text-align:center}
+.free label{color:var(--muted);font-size:16px}
+.free button{min-height:46px;padding:6px 14px;border-radius:12px;border:0;background:var(--gold);color:var(--line);font-weight:700;font-size:17px}
+.setup{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center;background:var(--deep);border:2px solid #ffffff1f;border-radius:20px;padding:12px 16px;max-width:100%}
+.setup .lbl{font-weight:600;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:44px;min-width:56px;padding:6px 14px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:var(--ink);font-weight:600}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--line)}
+.extras .lbl{font-weight:600;color:var(--gold);margin-right:4px}
+body.only .ctrl{display:none}
+body.only .side svg{width:clamp(70px,13vw,230px)}
+.peek{display:none;position:fixed;right:14px;bottom:14px;z-index:5}
+body.only .peek{display:block}
+/* fin */
+#ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:#0b1f14cc;padding:20px}
+#ov.on{display:grid}
+.card{background:var(--red);border:6px solid var(--gold);border-radius:32px;padding:clamp(20px,4vw,48px);text-align:center;max-width:900px;box-shadow:0 20px 60px #000a;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.card svg{width:clamp(110px,18vw,220px);height:auto;animation:bob 1s ease-in-out infinite}
+.card h2{font:700 clamp(46px,8vw,110px)/1 'Mountains of Christmas',Fredoka,serif;margin:.1em 0;color:#fff;text-shadow:0 4px 0 #0006}
+.card p{margin:0 0 16px;font-size:clamp(18px,2vw,26px);color:#ffe9c4}
+.card .bar{margin-top:8px}
+.card .add{background:#0002}
+.card .big{background:var(--green);box-shadow:0 5px 0 #144a2c}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:21;display:none}
+#ov.on~.snow{display:block}
+.snow i{position:absolute;top:-30px;width:12px;height:12px;border-radius:50%;background:var(--c);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-30px);opacity:0;z-index:30;background:var(--gold);color:var(--line);font-weight:700;font-size:clamp(20px,2.4vw,34px);padding:10px 26px;border-radius:999px;box-shadow:0 8px 24px #0008;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:0}
+@media(max-width:640px){.stage{grid-template-columns:1fr}.side{display:none}.clock{width:min(92vw,calc(100vh - 330px))}body.only .clock{width:94vw}.big{min-width:140px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">/*SYMBOLS*/</svg>
+<div class="stripe"></div>
+<header class="ctrl">
+ <h1>Cronómetro navideño</h1>
+ <div class="tools">
+  <button class="tbtn" id="bSound" aria-pressed="true">Sonido</button>
+  <button class="tbtn" id="bOnly">Solo reloj</button>
+  <button class="tbtn" id="bFull">Pantalla completa</button>
+ </div>
+</header>
+<main>
+ <div class="stage">
+  <div class="side l"><svg viewBox="0 0 100 100"><use href="#p-santa"/></svg><svg viewBox="0 0 100 100"><use href="#p-reno"/></svg></div>
+  <div class="clock">
+   <svg class="ring" viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="92"/><circle class="fg" id="arc" cx="100" cy="100" r="92" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0"/></svg>
+   <div class="face">
+    <div class="state" id="state">Listo para empezar</div>
+    <div class="digits" id="dig" aria-live="off"></div>
+    <div class="sub" id="sub"></div>
+   </div>
+  </div>
+  <div class="side r"><svg viewBox="0 0 100 100"><use href="#p-travieso"/></svg><svg viewBox="0 0 100 100"><use href="#p-galleta"/></svg></div>
+ </div>
+ <div class="bar ctrl">
+  <button class="big" id="bGo">Iniciar</button>
+  <button class="big ghost" id="bReset">Reiniciar</button>
+ </div>
+ <div class="bar extras ctrl">
+  <span class="lbl">Tiempo extra:</span>
+  <button class="add" data-add="1">+1 min</button>
+  <button class="add" data-add="5">+5 min</button>
+  <div class="free"><label for="fAdd">+</label><input id="fAdd" type="number" inputmode="numeric" min="1" max="180" value="3"><label for="fAdd">min</label><button id="bAdd">Agregar</button></div>
+  <button class="add minus" data-add="-1">−1 min</button>
+ </div>
+ <div class="setup ctrl" id="setup">
+  <span class="lbl">Duración:</span>
+  <div class="chips" id="chips"></div>
+  <div class="free"><input id="fMin" type="number" inputmode="numeric" min="1" max="600" value="30" aria-label="Minutos"><label for="fMin">min</label><button id="bSet">Usar</button></div>
+ </div>
+ <p class="note ctrl">Aviso amarillo en los últimos 5 minutos y rojo en el último. Si se recarga la página, el tiempo sigue donde iba.</p>
+</main>
+<button class="tbtn peek" id="bPeek">Mostrar controles</button>
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+ <div class="card">
+  <svg viewBox="0 0 100 100"><use href="#p-duende"/></svg>
+  <h2 id="ovT">¡Se acabó el tiempo!</h2>
+  <p>Todos a la mesa a contar piezas.</p>
+  <div class="bar">
+   <button class="add" data-add="1">+1 min</button>
+   <button class="add" data-add="5">+5 min</button>
+   <button class="big" id="bStop">Listo</button>
+  </div>
+ </div>
+</div>
+<div class="snow" id="snow"></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const KEY='cronometro-navideno-v1';
+const PRESETS=[5,10,15,20,30,45,60];
+let S={base:30*60e3,total:30*60e3,left:30*60e3,end:0,run:false,fired:false,sound:true};
+let ctx=null,alarmT=null,lastSec=-1,lock=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s.total==='number')S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const now=()=>Date.now();
+const left=()=>S.run?S.end-now():S.left;
+
+$('chips').innerHTML=PRESETS.map(m=>`<button class="chip" data-min="${m}" aria-pressed="false">${m}</button>`).join('');
+
+function audio(){
+ if(!S.sound)return null;
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){ctx=null}
+ return ctx;
+}
+function beep(f,d,t0=0,vol=.25,type='sine'){
+ const c=audio();if(!c)return;
+ const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();
+ o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05);
+}
+function jingle(){ // campanitas
+ [[659,0],[659,.18],[659,.36],[659,.66],[659,.84],[659,1.02],[659,1.32],[784,1.5],[523,1.68],[587,1.86],[659,2.04]].forEach(([f,t])=>{beep(f,.4,t,.28,'triangle');beep(f*2,.25,t,.08)});
+}
+function startAlarm(){stopAlarm();let n=0;const go=()=>{if(!S.sound)return;n%2?[880,880,880].forEach((f,i)=>beep(f,.18,i*.22,.35,'square')):jingle();n++};go();alarmT=setInterval(go,2600)}
+function stopAlarm(){clearInterval(alarmT);alarmT=null}
+
+async function wake(on){
+ try{if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){await lock.release();lock=null}}catch(e){lock=null}
+}
+
+function fmt(ms){
+ const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ const p=n=>String(n).padStart(2,'0');
+ return h?`${h}:${p(m)}:${p(x)}`:`${p(m)}:${p(x)}`;
+}
+function digits(t){$('dig').innerHTML=[...t].map(c=>c===':'?'<span class="col">:</span>':`<span>${c}</span>`).join('');$('dig').setAttribute('aria-label',t)}
+
+function render(){
+ const l=left(),sec=Math.max(0,Math.ceil(l/1000));
+ if(S.run&&l<=0){S.run=false;S.left=0;if(!S.fired){S.fired=true;save();finish()}}
+ if(sec!==lastSec||!S.run){
+  digits(fmt(l));lastSec=sec;
+  if(S.run&&sec<=10&&sec>0)beep(sec<=3?1046:784,.12,0,.18);
+ }
+ const done=S.fired&&left()<=0;
+ const b=document.body.classList;
+ b.toggle('run',S.run);b.toggle('done',done);
+ b.toggle('alert',!done&&sec<=60&&(S.run||S.left<S.total));
+ b.toggle('warn',!done&&sec>60&&sec<=300&&(S.run||S.left<S.total));
+ const frac=S.total>0?Math.max(0,Math.min(1,l/S.total)):0;
+ $('arc').setAttribute('stroke-dashoffset',String(1000*(1-frac)));
+ $('state').textContent=done?'¡Tiempo!':S.run?'La búsqueda está en marcha':S.left<S.total?'En pausa':'Listo para empezar';
+ $('sub').innerHTML=S.run?`Termina a las <b>${new Date(S.end).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'})}</b>`:`Tiempo total: <b>${fmt(S.total)}</b>`;
+ $('bGo').textContent=S.run?'Pausar':done?'Iniciar de nuevo':S.left<S.total?'Seguir':'Iniciar';
+ $('bGo').classList.toggle('alt',S.run);
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(!S.run&&S.left===S.total&&+c.dataset.min*60e3===S.base)));
+ $('bSound').setAttribute('aria-pressed',String(S.sound));
+}
+
+function finish(){
+ $('ov').classList.add('on');
+ $('snow').innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;animation-duration:${2+Math.random()*3}s;animation-delay:${-Math.random()*4}s;width:${8+Math.random()*10}px;height:${8+Math.random()*10}px;background:${['#f2b134','#fff','#d62839','#2a7f4f'][Math.random()*4|0]}"></i>`).join('');
+ startAlarm();wake(false);
+}
+function closeOv(){$('ov').classList.remove('on');stopAlarm()}
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function setDur(min){
+ if(!(min>0))return;
+ const ms=Math.round(min*60e3);
+ S.base=ms;S.total=ms;S.left=ms;S.run=false;S.fired=false;closeOv();wake(false);save();lastSec=-1;render();
+}
+function go(){
+ audio();
+ if(S.run){S.left=S.end-now();S.run=false;wake(false)}
+ else{
+  if(S.left<=0){S.total=S.base||S.total;S.left=S.total;S.fired=false;closeOv()}
+  S.end=now()+S.left;S.run=true;wake(true);
+ }
+ save();lastSec=-1;render();
+}
+function reset(){S.total=S.base||S.total;S.run=false;S.left=S.total;S.fired=false;closeOv();wake(false);save();lastSec=-1;render()}
+function add(min){
+ if(!min||!isFinite(min))return;
+ audio();
+ const ms=Math.round(min*60e3),l=left();
+ if(min<0&&l<=0)return;
+ const wasDone=S.fired&&l<=0;
+ if(wasDone){S.left=0;S.total=ms;S.end=now()+ms;S.run=true;S.fired=false;closeOv();wake(true)}
+ else if(S.run){S.end+=ms;S.total=Math.max(1000,S.total+ms);if(S.end<=now())S.end=now()+1000}
+ else{S.left=Math.max(1000,S.left+ms);S.total=Math.max(S.left,S.total+ms)}
+ save();lastSec=-1;render();
+ toast(min>0?`+${min} min de tiempo extra`:`${min} min`);
+ if(min>0)beep(988,.15,0,.25,'triangle'),beep(1319,.25,.12,.2,'triangle');
+}
+
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a)return add(+a.dataset.add);
+ const c=e.target.closest('[data-min]');if(c)return setDur(+c.dataset.min);
+});
+$('bGo').onclick=go;
+$('bReset').onclick=reset;
+$('bStop').onclick=closeOv;
+$('bAdd').onclick=()=>add(+$('fAdd').value);
+$('fAdd').onkeydown=e=>{if(e.key==='Enter')add(+$('fAdd').value)};
+$('bSet').onclick=()=>setDur(+$('fMin').value);
+$('fMin').onkeydown=e=>{if(e.key==='Enter')setDur(+$('fMin').value)};
+$('bSound').onclick=()=>{S.sound=!S.sound;if(!S.sound)stopAlarm();else audio();save();render()};
+const only=on=>{document.body.classList.toggle('only',on)};
+$('bOnly').onclick=()=>only(true);
+$('bPeek').onclick=()=>only(false);
+$('bFull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch(e){toast('Este navegador no deja pantalla completa aquí')}};
+document.addEventListener('fullscreenchange',()=>{$('bFull').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa'});
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key===' '){e.preventDefault();go()}
+ else if(e.key==='+')add(1);
+ else if(e.key==='Escape'){closeOv();only(false)}
+});
+document.addEventListener('pointerdown',()=>{if(S.sound&&ctx&&ctx.state==='suspended')ctx.resume()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.run)wake(true)});
+addEventListener('storage',e=>{if(e.key===KEY){try{S=Object.assign(S,JSON.parse(e.newValue));lastSec=-1;render()}catch(x){}}});
+
+if(!S.run&&S.fired&&S.left<=0){$('ov').classList.add('on')}
+$('fMin').value=Math.round((S.base||S.total)/60e3)||30;
+render();
+setInterval(render,200);
+}
+</script>
+</body></html>

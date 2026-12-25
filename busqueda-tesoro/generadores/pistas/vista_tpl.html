@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarjetas de pistas</title>
+<meta name="claude:search" content="Diseño de tarjetas de pistas (acertijos) para una búsqueda del tesoro navideña en familia. Muestra dos variantes ilustradas: pista normal firmada por cualquier personaje y pista de cadena numerada, más ocho ejemplos. Estilo caricatura plano en rojo, verde y dorado, listo para imprimir y recortar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#14231b);--ink:light-dark(#3d2622,#f6ecdf);--muted:light-dark(#7a5a52,#c9b8a8);--panel:light-dark(#ffffff,#1d3327)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+header{background:#1b5e3b;color:#fff;padding:28px 18px 34px;text-align:center;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff55 1.4px,transparent 1.6px),radial-gradient(#ffffff33 1px,transparent 1.2px);background-size:46px 46px,23px 23px;background-position:0 0,11px 17px}
+header>*{position:relative}
+h1{font:700 clamp(34px,7vw,54px)/1.05 'Mountains of Christmas',Fredoka,serif;margin:0 0 8px;color:#f2b134}
+h2{font:700 clamp(28px,5vw,38px)/1.1 'Mountains of Christmas',Fredoka,serif;color:#d62839;margin:42px 0 6px}
+header p{margin:0 auto;max-width:660px;font-size:17px}
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,#d62839 0 14px,#fff 14px 28px)}
+main{max-width:1240px;margin:0 auto;padding:26px 16px 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.v{margin:0;background:var(--panel);border-radius:18px;padding:14px;box-shadow:0 2px 0 #0001,0 8px 22px #3d262214}
+.art svg{display:block;width:100%;height:auto}
+figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px;color:var(--muted)}
+figcaption b{color:var(--ink);font-size:19px;font-weight:600}
+.lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.note{margin:32px 0 0;padding:16px 18px;border-radius:14px;background:#d628391a}
+.note b{color:#d62839}
+ul{margin:8px 0 0;padding-left:20px}
+</style></head><body>
+<header><h1>Tarjetas de pistas</h1><p>Diseño para aprobar, con mensajes de ejemplo. Cuando elijas los mensajes, se generan las definitivas en hojas carta para recortar.</p></header>
+<div class="stripe"></div>
+<main>
+<div class="grid">%%TOP%%</div>
+<h2>Los 8 ejemplos, como saldrían impresos</h2>
+<p class="lead">Mensajes de ejemplo del documento del juego. Cada tarjeta mide 9.5 × 6.3 cm y caben 8 por hoja carta.</p>
+<div class="all">%%ALL%%</div>
+<div class="note"><b>Para los mensajes definitivos</b> me basta, por cada pista: el texto, quién la firma, si es falsa o de cadena, el lugar y qué hay ahí.
+<ul><li>El lugar y lo que hay ahí solo salen en una hoja aparte para organizadores, con el número de cada tarjeta.</li>
+<li>Cualquier personaje puede firmar cualquier pista. Entre los ejemplos, la n.º 4 es falsa y la firma la galleta, y la n.º 8 es verdadera y la firma el duende travieso.</li>
+<li>Los mensajes largos se achican solos para caber; lo ideal es una frase corta.</li></ul></div>
+</main></body></html>

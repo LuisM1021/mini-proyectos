@@ -1,0 +1,100 @@
+[
+  {
+    "texto": "Sin llaves no hay paseo: encuéntralas y sabrás a dónde ir",
+    "firma": "reno",
+    "cadena": [
+      1,
+      2
+    ],
+    "lugar": "Las llaves del carro (donde ustedes las dejen)",
+    "esconde": "Pista 2 de 2"
+  },
+  {
+    "texto": "Ya tienes las llaves: busca al rojo que duerme sobre cuatro ruedas",
+    "firma": "galleta",
+    "cadena": [
+      2,
+      2
+    ],
+    "lugar": "Carro rojo",
+    "esconde": "Duende travieso (20)"
+  },
+  {
+    "texto": "Rojo como Santa, tengo cuatro ruedas y nunca entro a la casa",
+    "firma": "esfera",
+    "lugar": "Carro rojo",
+    "esconde": "Duende travieso (20)"
+  },
+  {
+    "texto": "Donde el helado no se derrite ni en Navidad",
+    "firma": "santa",
+    "lugar": "Congelador del refrigerador",
+    "esconde": "Duende travieso (20)"
+  },
+  {
+    "texto": "Busca donde hace tanto frío que el agua se vuelve hielo",
+    "firma": "reno",
+    "lugar": "Congelador del refrigerador",
+    "esconde": "Duende travieso (20)"
+  },
+  {
+    "texto": "Sube a tomar el fresco y mira dentro de lo que es largo y hueco",
+    "firma": "muneco",
+    "lugar": "Terraza, dentro de un tubo",
+    "esconde": "Duende travieso (20)"
+  },
+  {
+    "texto": "Arriba, donde se ve el cielo, algo redondo y hueco guarda un secreto",
+    "firma": "galleta",
+    "lugar": "Terraza, dentro de un tubo",
+    "esconde": "Duende travieso (20)"
+  },
+  {
+    "texto": "Dentro del dinosaurio verde que atrapa todo con la lengua",
+    "firma": "travieso",
+    "lugar": "Juguete de Yoshi",
+    "esconde": "Santa (15)"
+  },
+  {
+    "texto": "Busca en el juguete verde que lleva una silla en la espalda",
+    "firma": "muneco",
+    "lugar": "Juguete de Yoshi",
+    "esconde": "Santa (15)"
+  },
+  {
+    "texto": "Donde un niño duerme en un pesebre, rodeado de pastores",
+    "firma": "duende",
+    "lugar": "Nacimiento",
+    "esconde": "Santa (15)"
+  },
+  {
+    "texto": "Entre la mula y el buey hay algo que no estaba ahí",
+    "firma": "santa",
+    "lugar": "Nacimiento",
+    "esconde": "Santa (15)"
+  },
+  {
+    "texto": "Donde la ropa se lava, da vueltas y se plancha",
+    "firma": "baston",
+    "lugar": "Lavandería",
+    "esconde": "Santa (15)"
+  },
+  {
+    "texto": "Busca donde la plancha descansa entre la ropa limpia",
+    "firma": "reno",
+    "lugar": "Lavandería",
+    "esconde": "Santa (15)"
+  },
+  {
+    "texto": "En el patio hay una planta que vive colgada: mira en su casa",
+    "firma": "travieso",
+    "lugar": "Maceta colgada del patio",
+    "esconde": "Santa (15)"
+  },
+  {
+    "texto": "Mira hacia arriba en el patio: una flor colgada esconde algo",
+    "firma": "esfera",
+    "lugar": "Maceta colgada del patio",
+    "esconde": "Santa (15)"
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "texto": "Donde el frío guarda la leche",
+    "firma": "duende",
+    "lugar": "Refrigerador",
+    "esconde": "Duende (10)"
+  },
+  {
+    "texto": "Donde descansan los zapatos",
+    "firma": "santa",
+    "lugar": "Zapatera",
+    "esconde": "Santa (15)"
+  },
+  {
+    "texto": "Donde se calientan las tortillas",
+    "firma": "reno",
+    "lugar": "Comal o estufa",
+    "esconde": "Duende (10)"
+  },
+  {
+    "texto": "Santa se quedó dormido donde el agua cae como lluvia",
+    "firma": "galleta",
+    "falsa": true,
+    "lugar": "Regadera",
+    "esconde": "Solo una galleta"
+  },
+  {
+    "texto": "Donde el día empieza con una taza",
+    "firma": "muneco",
+    "cadena": [
+      1,
+      3
+    ],
+    "lugar": "Cafetera",
+    "esconde": "Pista 2 de 3"
+  },
+  {
+    "texto": "Donde la ropa da vueltas y vueltas",
+    "firma": "duende",
+    "cadena": [
+      2,
+      3
+    ],
+    "lugar": "Lavadora",
+    "esconde": "Pista 3 de 3"
+  },
+  {
+    "texto": "Donde se guardan las cobijas cuando no hace frío",
+    "firma": "santa",
+    "cadena": [
+      3,
+      3
+    ],
+    "lugar": "Clóset de cobijas",
+    "esconde": "Premio mayor"
+  },
+  {
+    "texto": "Bajo quien cuida tus sueños",
+    "firma": "travieso",
+    "lugar": "Almohada",
+    "esconde": "Santa (15)"
+  }
+]
